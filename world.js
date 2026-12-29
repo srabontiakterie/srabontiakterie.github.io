@@ -188,7 +188,7 @@ for (const x of [-2.6, -1.3, 2.7]) for (const z of [-1.05, 1.05]) { const w = gr
 const crates = [...Array(8)].map((_, i) => { const c = group([-2.9, -1.45, 0, -2.9, -1.45, 0, -2.2, -.75][i], 1.37 + (i > 5 ? 2.4 : i > 2 ? 1.2 : 0), 0, body); const col = [C.white, C.sky, C.red, C.pink, C.white, C.mid, C.red, C.sky][i]; box(1.35, 1.15, 2, col, 0, 0, 0, c); box(.3, 1.17, 2.02, C.deep, 0, 0, 0, c); c.scale.setScalar(.001); return c; });
 
 // Camera, dragging, loop
-const stops = [...document.querySelectorAll('.stop')], side = stops.map(s => s.dataset.side === 'left' ? 1 : -1);
+const stops = [...document.querySelectorAll('.stop')], side = stops.map(s => (s.dataset.side === 'left' ? 1 : -1) * (s.id === 'top' ? .47 : .56));
 let W, H, small; const size = () => { W = innerWidth; H = canvas.clientHeight; small = W <= 760; R.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 1.75)); R.setSize(W, H, false); }; size(); addEventListener('resize', size);
 let pos = window.route, spin = -.45, spinTo = -.45, drag = null, mx = 0, my = 0, hop = 0;
 addEventListener('pointerdown', e => { if (e.target.closest('a,button,.panel,.photos,header,footer')) return; drag = e.clientX; });
@@ -207,7 +207,7 @@ function frame(now) {
   const speed = Math.abs(pos - old) / (dt || 1); body.position.y = calm ? 0 : Math.sin(clock * 22) * Math.min(.05, speed * .05);
   crates.forEach((c, i) => { const s = Math.min(1, Math.max(.001, (pos - i - .72) * 5)); c.scale.setScalar(s); });
   // Slide the view so the scene sits beside the text
-  const i = Math.min(stops.length - 1, Math.floor(pos)), f = pos - i, want = small ? 0 : lerp(side[i], side[Math.min(i + 1, side.length - 1)], f * f * (3 - 2 * f)) * .47;
+  const i = Math.min(stops.length - 1, Math.floor(pos)), f = pos - i, want = small ? 0 : lerp(side[i], side[Math.min(i + 1, side.length - 1)], f * f * (3 - 2 * f)) * (W <= 1000 ? .85 : 1);
   fx = want; const fy = small ? .42 : 0, asp = W / H, closer = 1 + .32 * window.step * Math.max(0, 1 - Math.abs(pos - 2)), hh = (small ? Math.max(9.5 / asp, 15) : Math.max(11, 21 / asp)) / (zoom = calm ? closer : lerp(zoom, closer, .08)), hw = hh * asp;
   cam.left = -hw * (1 + fx); cam.right = hw * (1 - fx); cam.top = hh * (1 - fy); cam.bottom = -hh * (1 + fy); cam.updateProjectionMatrix();
   px = lerp(px, calm ? 0 : mx, .05); py = lerp(py, calm ? 0 : my, .05);

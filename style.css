@@ -186,3 +186,6 @@ address svg{width:42px;height:42px;flex:none;fill:var(--deep);stroke:none}addres
 
 /* Short facts under seminars, webinars and roadshows read better left aligned */
 #talks .about{text-align:left;hyphens:manual}
+
+/* Cards reach a little past the middle of the screen */
+@media(min-width:1001px){.panel,.story{width:min(56.7%,1000px)}.story .panel{width:100%}}

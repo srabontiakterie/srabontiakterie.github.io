@@ -46,7 +46,7 @@ for (const c of LEADERSHIP) {
 function fit() {
   for (const r of rows) {
     const [box, ps] = r, W = Math.floor(box.clientWidth); if (!W || W === r[2]) continue; r[2] = W;
-    const phone = W < 500, max = r[4] || (phone ? 150 : 200), enough = Math.min(phone ? 110 : 165, max * .9), ar = ps.map(p => p.w / p.h), n = ps.length;
+    const phone = W < 500, max = r[4] || (phone ? 150 : 200), enough = box.dataset.two && innerWidth > 760 ? 999 : Math.min(phone ? 110 : 165, max * .9), ar = ps.map(p => p.w / p.h), n = ps.length;
     const height = (a, b) => Math.min(max, (W - 12 * (b - a - 1) - 1) / ar.slice(a, b).reduce((x, y) => x + y));
     let h = height(0, n), cut = n;
     if (h < enough) for (let i = 1; i < n; i++) { const t = Math.min(height(0, i), height(i, n)); if (t >= h) { h = t; cut = i; } }
