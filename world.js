@@ -188,7 +188,7 @@ for (const x of [-2.6, -1.3, 2.7]) for (const z of [-1.05, 1.05]) { const w = gr
 const crates = [...Array(8)].map((_, i) => { const c = group([-2.9, -1.45, 0, -2.9, -1.45, 0, -2.2, -.75][i], 1.37 + (i > 5 ? 2.4 : i > 2 ? 1.2 : 0), 0, body); const col = [C.white, C.sky, C.red, C.pink, C.white, C.mid, C.red, C.sky][i]; box(1.35, 1.15, 2, col, 0, 0, 0, c); box(.3, 1.17, 2.02, C.deep, 0, 0, 0, c); c.scale.setScalar(.001); return c; });
 
 // Camera, dragging, loop
-const stops = [...document.querySelectorAll('.stop')], side = stops.map(s => (s.dataset.side === 'left' ? 1 : -1) * (s.id === 'top' ? .47 : .56));
+const stops = [...document.querySelectorAll('.stop')], side = stops.map(s => (s.dataset.side === 'left' ? 1 : -1) * (['top', 'leadership', 'contact'].includes(s.id) ? .47 : .56));
 let W, H, small; const size = () => { W = innerWidth; H = canvas.clientHeight; small = W <= 760; R.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 1.75)); R.setSize(W, H, false); }; size(); addEventListener('resize', size);
 let pos = window.route, spin = -.45, spinTo = -.45, drag = null, mx = 0, my = 0, hop = 0;
 addEventListener('pointerdown', e => { if (e.target.closest('a,button,.panel,.photos,header,footer')) return; drag = e.clientX; });

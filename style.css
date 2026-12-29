@@ -189,3 +189,9 @@ address svg{width:42px;height:42px;flex:none;fill:var(--deep);stroke:none}addres
 
 /* Cards reach a little past the middle of the screen */
 @media(min-width:1001px){.panel,.story{width:min(56.7%,1000px)}.story .panel{width:100%}}
+/* Leadership and Contact are smaller; About ends earlier on its right side; the hand tool poster is larger */
+@media(min-width:1001px){
+ #leadership .panel,#contact .panel{width:min(48%,600px)}
+ #about .panel{--w:max(min(46.2%,816px),min(56.7%,560px));width:var(--w);margin-right:calc(min(56.7%,1000px) - var(--w))}
+ .samples .beside{grid-template-columns:minmax(0,1fr) 200px}
+}
