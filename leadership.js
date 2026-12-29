@@ -1,9 +1,12 @@
 // Everything in the Leadership part: words and pictures, in the order they appear.
 // To add a picture, put the file in the photos folder and copy a line that starts with { "file".
 // w and h are the width and height of the picture.
+// size makes the pictures of an entry larger or smaller, and center puts them in the middle.
 const PORTRAIT = "photos/portrait.jpg";
 // Pictures in Project, Professional Experience, Industrial Exposure, Entrepreneurial Journey, Awards and Skills
 const WORK = {
+  tractor: [{"file": "photos/tractor-left.jpg", "w": 912, "h": 730, "alt": "Tractor assembly in SolidWorks, seen from the front left"}, {"file": "photos/tractor-right.jpg", "w": 862, "h": 700, "alt": "Tractor assembly in SolidWorks, seen from the front right"}],
+  details: [{"file": "photos/workstation-render.jpg", "w": 1278, "h": 1400, "alt": "Colour render"}, {"file": "photos/workstation-upper-left.jpg", "w": 660, "h": 832, "alt": "Upper tilted view, from the left"}, {"file": "photos/workstation-upper-right.jpg", "w": 543, "h": 836, "alt": "Upper tilted view, from the right"}, {"file": "photos/workstation-front.jpg", "w": 493, "h": 821, "alt": "Front view"}, {"file": "photos/workstation-left-tilted.jpg", "w": 589, "h": 800, "alt": "Left tilted view"}, {"file": "photos/workstation-right-tilted.jpg", "w": 568, "h": 819, "alt": "Right tilted view"}, {"file": "photos/workstation-right-side.jpg", "w": 654, "h": 822, "alt": "Right side view"}, {"file": "photos/workstation-top.jpg", "w": 607, "h": 687, "alt": "Top view"}, {"file": "photos/workstation-model.jpg", "w": 912, "h": 1400, "alt": "3D printed prototype"}],
   plan: [{"file": "photos/autocad-plan.jpg", "w": 1401, "h": 443, "alt": "AutoCAD layout of a common room with the lights, windows and air conditioners marked"}],
   craft: [{"file": "photos/srabons-craft.jpg", "w": 1179, "h": 1155, "alt": "Srabon’s Craft logo: a paint palette and brushes, “Handmade with love”, est. 2023"}],
   pcb: [{"file": "photos/pcb-room.jpg", "w": 1179, "h": 837, "alt": "PCB workstation room with three workstations, rendered in SolidWorks"}, {"file": "photos/pcb-front.jpg", "w": 1179, "h": 610, "alt": "Front view of the PCB workstations"}],
@@ -94,6 +97,7 @@ const LEADERSHIP = [
        },
        {
         "title": "The Power of Patterns: Unlocking Insights with Data",
+        "size": 265,
         "text": "20 August 2025. Guest speaker: Rashed Noman, Country Director, Augmedix Bangladesh",
         "photos": [
          { "file": "photos/patterns-poster.jpg", "w": 1200, "h": 1200, "alt": "Poster for The Power of Patterns seminar" }
@@ -106,6 +110,7 @@ const LEADERSHIP = [
       "items": [
        {
         "title": "Beyond the Books: Unleashing Your Research with Enayet Chowdhury",
+        "size": 205,
         "text": "Part of Research Symposium 2.0",
         "photos": [
          { "file": "photos/beyond-books-poster.jpg", "w": 1280, "h": 1280, "alt": "Poster for the Beyond the Books webinar" }
@@ -113,6 +118,7 @@ const LEADERSHIP = [
        },
        {
         "title": "Interview Skills: A Mentorship Session with Abu Usuf Md. Rashedul Amin",
+        "size": 205,
         "text": "Part of Protege 2.0",
         "photos": [
          { "file": "photos/interview-poster.jpg", "w": 1280, "h": 1280, "alt": "Poster for the Interview Skills mentorship session" }
@@ -180,6 +186,7 @@ const LEADERSHIP = [
      },
      {
       "title": "InfoGram",
+      "size": 265,
       "role": "Campus Ambassador",
       "text": "Served as a Campus Ambassador for InfoGram, contributing to content collection by gathering and sharing bite-sized news and updates. Helped promote the platform among university students and increase campus engagement.",
       "photos": [
@@ -224,8 +231,8 @@ const LEADERSHIP = [
     "items": [
      {
       "title": "Club Officer",
-      "role": "Holy Cross College Sports & Science Club, 2019 to 2020",
-      "text": "Directed the 17th Inter-College Science Festival, with more than 5,000 participants. Helped organise Annual Sports 2019 and edited the magazine “Kendrika”.",
+      "role": "Holy Cross College Sports & Science Club, 2019–2020",
+      "text": "Served as a Chief Food Secretary at 17th Inter-College Science Festival organised by Holy Cross College Science Club. Contributed to organizing Annual Sports 2019 as a club officer and editing the college magazine “Kendrika,” demonstrating leadership, event management, and teamwork skills.",
       "photos": [
        { "file": "photos/holycross-plaque.jpg", "w": 1059, "h": 1300, "alt": "Plaque from the Holy Cross College 17th Inter College Science Festival" }
       ]

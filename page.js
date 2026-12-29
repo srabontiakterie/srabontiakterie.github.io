@@ -20,7 +20,7 @@ function kind(g, headTag, itemTag) {
     const item = el('article', 'item' + (i.photos.length ? '' : ' bare')), w = el('div', 'words');
     w.append(el(itemTag, 'name', i.title)); if (i.role) w.append(el('p', 'role', i.role)); if (i.text) w.append(el('p', 'about', i.text));
     item.append(w);
-    if (i.photos.length) { const box = el('div', 'pics'); item.append(box); rows.push([box, i.photos, 0, i.photos.map(pic), 0, i.center]); }
+    if (i.photos.length) { const box = el('div', 'pics'); item.append(box); rows.push([box, i.photos, 0, i.photos.map(pic), i.size, i.center]); }
     k.append(item);
   }
   return k;
@@ -69,6 +69,21 @@ function show(n) {
 $('bprev').onclick = () => show(cur - 1); $('bnext').onclick = () => show(cur + 1); $('bclose').onclick = () => big.close();
 big.onclick = e => { if (e.target === big) big.close(); };
 big.onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); show(cur + d); } };
+
+// Project details window: one large picture, small ones to choose from, and the text beside them
+const details = $('details'), views = WORK.details; let view = 0;
+const thumbs = views.map((p, i) => {
+  const b = el('button', 'thumb'), im = new Image(); b.type = 'button'; b.setAttribute('aria-label', p.alt); im.alt = ''; im.loading = 'lazy'; im.src = p.file;
+  b.onclick = () => look(i); b.append(im); $('thumbs').append(b); return b;
+});
+function look(i) {
+  view = (i + views.length) % views.length; $('dimg').src = views[view].file; $('dimg').alt = views[view].alt; $('dcap').textContent = views[view].alt;
+  thumbs.forEach((b, k) => b.setAttribute('aria-pressed', k === view));
+}
+$('more').onclick = () => { look(0); details.showModal(); document.querySelector('.dtext').scrollTop = document.querySelector('.dbody').scrollTop = 0; };
+$('dclose').onclick = () => details.close();
+details.onclick = e => { if (e.target === details) details.close(); };
+details.onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); look(view + d); if (thumbs.includes(document.activeElement)) thumbs[view].focus(); } };
 
 // Copy email
 $('copy').onclick = async e => {
